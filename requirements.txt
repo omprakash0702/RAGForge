@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+faiss-cpu
+sentence-transformers
+rank-bm25
+python-dotenv
+numpy
+pydantic
+openai
+tiktoken
+pytest
+pypdf
+python-docx
+markdown
+jinja2

@@ -1,0 +1,157 @@
+Perfect 🔥 now we build the real engine.
+
+No theory. Only execution.
+
+---
+
+# ✅ NEXT: Build Ingestion Pipeline
+
+We’ll implement 3 files:
+
+* `loader.py`
+* `chunker.py`
+* `index_builder.py`
+
+Goal:
+👉 Load docs
+👉 Chunk them
+👉 Build BM25 + FAISS index
+
+Once this works, your system becomes real.
+
+---
+
+# 🧱 1️⃣ loader.py
+
+**app/ingestion/loader.py**
+
+```python
+import os
+
+def load_documents(data_path: str):
+    documents = []
+    
+    for filename in os.listdir(data_path):
+        if filename.endswith(".txt"):
+            with open(os.path.join(data_path, filename), "r", encoding="utf-8") as f:
+                text = f.read()
+                documents.append({
+                    "doc_id": filename,
+                    "text": text
+                })
+    
+    return documents
+```
+
+---
+
+# 🧱 2️⃣ chunker.py
+
+**app/ingestion/chunker.py**
+
+```python
+def chunk_text(text, chunk_size=500, overlap=50):
+    chunks = []
+    start = 0
+    
+    while start < len(text):
+        end = start + chunk_size
+        chunk = text[start:end]
+        chunks.append(chunk)
+        start += chunk_size - overlap
+    
+    return chunks
+```
+
+---
+
+# 🧱 3️⃣ index_builder.py
+
+**app/ingestion/index_builder.py**
+
+```python
+import faiss
+import numpy as np
+from sentence_transformers import SentenceTransformer
+from rank_bm25 import BM25Okapi
+from app.ingestion.loader import load_documents
+from app.ingestion.chunker import chunk_text
+
+
+class IndexBuilder:
+    def __init__(self, data_path):
+        self.data_path = data_path
+        self.embedder = SentenceTransformer("all-MiniLM-L6-v2")
+
+    def build(self):
+        documents = load_documents(self.data_path)
+
+        corpus = []
+        metadata = []
+
+        for doc in documents:
+            chunks = chunk_text(doc["text"])
+            for i, chunk in enumerate(chunks):
+                corpus.append(chunk)
+                metadata.append({
+                    "doc_id": doc["doc_id"],
+                    "chunk_id": f"{doc['doc_id']}_chunk_{i}"
+                })
+
+        # BM25
+        tokenized_corpus = [doc.split() for doc in corpus]
+        bm25 = BM25Okapi(tokenized_corpus)
+
+        # FAISS
+        embeddings = self.embedder.encode(corpus)
+        dimension = embeddings.shape[1]
+        index = faiss.IndexFlatL2(dimension)
+        index.add(np.array(embeddings))
+
+        return {
+            "bm25": bm25,
+            "faiss": index,
+            "corpus": corpus,
+            "metadata": metadata,
+            "embedder": self.embedder
+        }
+```
+
+---
+
+# 🧪 Quick Test
+
+Create `run.py` in root:
+
+```python
+from app.ingestion.index_builder import IndexBuilder
+
+builder = IndexBuilder("data/raw_docs")
+index_objects = builder.build()
+
+print("Indexed chunks:", len(index_objects["corpus"]))
+```
+
+Run:
+
+```bash
+python run.py
+```
+
+If it prints number of chunks → indexing works ✅
+
+---
+
+# 🎯 Your Task Now
+
+1. Put 2–3 `.txt` files in `data/raw_docs/`
+2. Run `run.py`
+3. Confirm indexing works
+
+---
+
+When it runs successfully, tell me:
+
+**“index built”**
+
+Then we wire hybrid retrieval + API together.

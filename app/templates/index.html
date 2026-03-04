@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enterprise RAG</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app">
+    <h1>Enterprise Document Assistant</h1>
+
+    <div class="upload">
+        <input type="file" id="fileInput">
+        <button onclick="uploadFile()">Upload</button>
+    </div>
+
+    <div class="chat" id="chatBox"></div>
+
+    <div class="input-area">
+        <input type="text" id="question" placeholder="Ask a question...">
+        <button onclick="askQuestion()">Send</button>
+    </div>
+</div>
+
+<script>
+async function uploadFile() {
+    const file = document.getElementById("fileInput").files[0];
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const res = await fetch("/upload", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await res.json();
+    alert(data.message);
+}
+
+async function askQuestion() {
+    const query = document.getElementById("question").value;
+    const chatBox = document.getElementById("chatBox");
+
+    chatBox.innerHTML += `<div class="user">${query}</div>`;
+
+    const res = await fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query })
+    });
+
+    const data = await res.json();
+
+    chatBox.innerHTML += `
+        <div class="bot">
+            ${data.answer}
+            <div class="latency">
+                ⏱ ${data.latency.total.toFixed(2)}s
+            </div>
+        </div>
+    `;
+
+    document.getElementById("question").value = "";
+}
+</script>
+
+</body>
+</html>

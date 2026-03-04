@@ -1,0 +1,10 @@
+[
+  {
+    "query": "Who is the nemesis?",
+    "relevant_chunks": ["three.txt_chunk_1", "three.txt_chunk_2"]
+  },
+  {
+    "query": "What is written in one.txt?",
+    "relevant_chunks": ["one.txt_chunk_0"]
+  }
+]

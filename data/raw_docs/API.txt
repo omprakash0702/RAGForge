@@ -1,0 +1,118 @@
+API
+: set of rules and protocols that allows different software applications to communicate with each other
+ (Application programming interface)
+\ a pathways which allows different applications to exchange data
+
+REST 
+: Representational State Transfer
+`Lightweight architectural style that uses HTTP for communication
+`Follow a set of principal
+`Each API call independent of the other
+`Common HTTP methods: GET, POST, PUT, DELETE
+data format : JSON/XML
+
+Use Cases: Web applications
+
+SOAP
+: Simple Object Access Protocol
+` A protocol that relies on XML messaging for communication
+` Designed for more structured and secure interactions
+` Has built-in error handling and security
+
+GraphQL
+: Allows clients to request only the data they need, reducing over-fetching and under-fetching
+`Client specify the structure of the response
+`All queries are handles at one endpoint
+
+gRPC
+: Google Remote Procedure Call
+` A high performance RPC framework by Google using Protocol Buffers (Protobuf) for message serialization
+`Operates over HTTP/2, providing bi-directional streaming
+`Works across various programming languages and minimizes payload size
+
+WebSocket
+: A protocol full-duplex communication over a single TCP connection
+` Enables continuous exchange of data without re-establishing the connection
+` Ideal for real time use cases due to its low latency
+
+
+API COMPONENTS:
+`Endpoint : Specific URL where the API can be accessed by a client to perform a certain action
+include path and query parameters
+`Request: Message sent by a client to the API to ask for information or perform an operation 
+Key components of a request:
+Methods: specific type of operation (e.g., Get,post,put,delete)
+Headers: provide metadata about the request, such as content type  
+Body: Contains the data being sent to the server
+
+
+FAST API
+FastAPI is a modern, high performance web framework for building APIs with Python based on standard Python type hint
+Web Framework - Starlette
+Web Server - Uvicorn
+Data Validation - Pydantic
+
+Asynchronous Programming:
+`Asynchronous programming is a paradigm that allows your program to perform other tasks while waiting for another operation to complete (ex. database query, API call) to complete, without blocking the execution of the rest of the code
+-instead of waiting  for a task to finish before moving on(blocking), you can start a task, and then continue doing other things while task finishes in the background
+
+
+Advanced
+
+Middleware - is a function or class that integrated incoming requests before they reach the router handler, outgoing responses after the route handler has processed the request
+
+Middleware is a function that runs before or after each request in the application
+
+It allow us to:
+` Log requests and responses
+` Handle CORS or custom headers
+` Measure performance
+` Catch and process error globally
+
+Main idea :
+-uses the concept of middleware similar to other frameworks like Node.js or Django
+- Middleware runs in a chain, one after another, in the order they are registered
+-can modify before it's passed to the endpoint
+-response returned by the endpoint
+
+CORS Middleware:
+- Cross Origin Resource Sharing
+- Allow cross-origin requests from browsers
+- Injects the proper headers in the HTTP responses so that compliant browsers will permit- or reject - those cross-origin calls
+- Helps declare exactly which external origins, HTTP methods, headers (and even whether credentials/cookies) are allowed
+
+Dependency injection:
+Database connection:
+Configuration Management:
+
+User-authentication : 
+Main idea is to protect an API route so that only authenticated users with a valid token can access it
+
+- outh2_scheme is a dependency provided by fastAPI:
+```Extracts the token from Authorization header
+```Automatically makes the token string available for further use
+- decode_token(token) is a placeholder to implement logic:
+```Validate the token
+```Decode the token
+```Return the user data embedded in the token
+-get_current_user():Makes user info available to routes
+-Depends(get_current_user):Protects the route-only accessible if authenticated
+```If no token is provide or it's invalid, FastAPI automatically raises a 401 error
+```If the token is valid, the endpoint return the username of the logged-in user
+
+JWT-Authentication:
+`Json Web Token - a compact, URL-safe means of representing claims between two parties
+`JWTs allow to validate user identify and protect secure routes without needing to store session state on 
+`commonly used for authentication and information exchange
+
+JWT Structure:
+`Header - Metadata(e.g., algorithm used)
+`Payload - Claims like used ID, expiration time, etc.
+`Signature - Ensures token integrity using secret key
+
+
+
+
+
+
+ 

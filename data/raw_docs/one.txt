@@ -1,0 +1,80 @@
+For **Day 1 speed** → use **`.txt` only**.
+
+Why?
+
+Because:
+
+* No parsing errors
+* No extra libraries
+* No PDF text cleaning
+* No DOCX formatting noise
+* Faster debugging
+
+We are building retrieval quality first, not document parsing system.
+
+---
+
+# 🔹 If You Want PDF Support Later
+
+Add:
+
+```txt
+pypdf
+```
+
+Then in `loader.py`:
+
+```python
+from pypdf import PdfReader
+
+reader = PdfReader("file.pdf")
+text = ""
+for page in reader.pages:
+    text += page.extract_text()
+```
+
+---
+
+# 🔹 If You Want DOCX Later
+
+Add:
+
+```txt
+python-docx
+```
+
+Then:
+
+```python
+from docx import Document
+
+doc = Document("file.docx")
+text = "\n".join([p.text for p in doc.paragraphs])
+```
+
+---
+
+# 🔥 My Recommendation
+
+Day 1:
+
+> Use `.txt` only.
+
+Day 3 (polish):
+
+> Add PDF support if needed.
+
+---
+
+Right now we care about:
+
+Hybrid search working
+Not document format handling.
+
+---
+
+Add 2–3 `.txt` files and run indexing.
+
+Tell me when:
+
+**index built**

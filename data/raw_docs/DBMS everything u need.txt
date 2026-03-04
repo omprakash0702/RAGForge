@@ -1,0 +1,134 @@
+Database -> A collection of related data
+ 
+Database is for faster storage, faster access, faster updates, faster manipulation
+
+
+DBMS uses real world entities to design its architecture. It uses the behavior and attributes too. 
+
+Metadata - data about data
+
+Data definition - It is used for creation, modification, and removal of definition tha defines the organization of data in the database.
+
+Data Updation - It is used for the insertion, modification, and deletion of the actual data in the database.
+
+Data Retrieval - It is used to retrieve the data from the database which can be used by application for various purposes.
+
+User Administration - Giving access to the user to administrate the database more efficiently with limits.
+
+ACID Properties:
+
+Atomicity - 
+
+Consistency - 
+
+Isolation -
+
+Durability -
+
+Multiuser and Concurrent Access - DBMS supports multi-user environment and allows them to access and manipulate data in parallel.
+
+Multiple View  is offered by DBMS for multiple users
+
+Security - DBMS offers many different levels of security features, which enables multiple users to have different views with different features.
+
+
+Types of database architecture:
+
+1-tier architecture: In this architecture, the database is directly available to the user. It means the user can directly sit on the DBMS and uses it. Changes are directly done on the database itself.
+Mostly used for development f the local application where programmers can directly communicate with the database for the quick response.
+
+2-tier architecture: It is the same as basic client-server. In  the two-tier architecture, applications on the client end can directly communicate with the database at the server side. For this interaction, API's like: ODBC, JDBC are used      
+The UI and application programs are run on the client-side. The server side is responsible to provide the functionalities like query processing and transaction management.
+
+3-tier Architecture: It contains another layer between the client and server. In this architecture, client can't directly communicate with the server.
+Used mostly in large web application.
+
+Evolution of DBMS--->>
+File Based:
+Relational DBMS:
+NOSQL:
+
+DBMS VS RDBMS:
+RDBMS stands for relational database model
+Constrains in DBMs are various checks invoked by the system before an entry in a record. If it doesn't match in that case data won't be entered in the record itself. It is essential to maintain the integrity, authenticity and also sometimes security of the database.
+Some Constraints are:
+Default
+Not Null
+Unique
+Check
+Key Constraints
+Domain Constraints
+Mapping Constraints
+
+                    DBMS                         RDBMS
+
+Storage         Data is stored as a file       Data is stored in tables
+
+DB Structure    Storage of data in either a    Uses a tabular structure 
+                navigational or hierarchical   where the headers are the 
+                form.                          column names, and the rows 
+                                               contain corresponding values
+Number of       DBMS supports single user      It supports multiple users.
+Users           only
+
+ACID            The regular DB may not be      Relational databases are 
+                following the ACID model       harder to construct, but  
+                which can develop              they are consistent and
+                inconsistencies in the DB      well structured as they obey
+                                               ACID
+
+Types of        Manages the DB on the comp     Used for maintaining the     
+program         utter networks and the Sys     relationships among the 
+                hard disks.                    table
+
+HW & SW         LOW                            HIGH
+
+Integrity       Doesn't support the            Supports the integrity
+Constraints     integrity constraints          const. at the schema level.
+                as not imposed at the file     Values beyond a defined 
+                level.                         range cannot be stored into 
+                                               the particular RDBMS column.
+
+Addition to these RDBMS can be Normalized , offers distributed databases, designed to handle a large amount of data. Satisfies 8 Dr EF codd rules whereas DBMS satisfies only 7. Have multiple level of security log files are created.
+
+
+DBMS:
+1. Data Storage and Management 
+
+DBMS - Stores data in a structured format using tables, rows, and columns, making it easier to organize, manage, and retrieve data. 
+
+File Sys - Stores Data in individual Files with hierarchical directory structure. Lacks the ability to define relationship between data elements, so they're less organized
+
+2. Data Redundancy and Consistency - DBMS-Minimizes data redundancy through normalization and unique constraints, ensuring data consistency across tables
+
+3. Data Access and Querying - 
+
+DBMS provides powerful query languages like (SQL) to retrieve and manipulate data efficiently. It supports complex queries and indexing to access data faster
+
+File System: Retrieval of data is slower as it requires custom code to search and retrieve specific data, without built-in query functionality
+
+4. Data Security
+ DBMS offers robust security features, including user authentication, access controls, and data encryption, to protect sensitive information
+
+File System : Limited Security, often relying on operating system-level
+permissions. Lacks the granularity and control that DBMS provides.
+
+5. Integrity constraints : DBSM supports
+6. Transaction mgmt.: DBMS follows ACID properties, FS prone to data conflicts
+7. Backup and Recovery : AUTOMATED SYS IN DBMS , MANUAL IN FS
+8. Scalability: highly scalable DBMS, Limited scalability FS 
+9. Data Independence : Supports DBMS , FS not
+
+Ex FS NTFS (new technology file system) , EXT (Extended File System)
+
+
+DBMS ARCHITECTUREs 
+
+1 - Tier: DB is directly available to the user. It means the user can directly sit in the Dbms and uses it. Sys req all components like - interface, Middleware and back-end data, all on one server or platform.
+Changes are directly done on the DB itself. Doesn't Provide handy tool for the end users. Mostly used for dev of local app, where programmers can directly communicate with db for quick response
+   
+
+2 - Tier:   The tier is same as basic client - server:  
+
+3 - Tier
+N - Tier
